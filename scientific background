@@ -1,0 +1,187 @@
+# Scientific Background — HELIOS
+
+## 1. Introduction
+
+The Solar System is a gravitational system consisting of the Sun and the objects that orbit it. The motion of planets is primarily governed by gravitational interactions, which can be described using Newton's laws of motion and the law of universal gravitation.
+
+HELIOS models the motion of celestial bodies through a simplified Newtonian N-body simulation. Rather than treating each planet as an object moving independently around a stationary Sun, the model calculates gravitational interactions between the bodies included in the simulation.
+
+The purpose is to explore how classical mechanics can be translated into a computational model and to investigate the accuracy and limitations of numerical simulations.
+
+## 2. Newton's Law of Universal Gravitation
+
+According to Newton's law of universal gravitation, any two objects with masses attract each other.
+
+The magnitude of the gravitational force is:
+
+\[
+F = G\frac{m_1m_2}{r^2}
+\]
+
+Where:
+
+- \(F\) is the gravitational force.
+- \(G\) is the gravitational constant.
+- \(m_1\) and \(m_2\) are the masses of the two objects.
+- \(r\) is the distance between their centers of mass.
+
+The force acts along the line joining the two objects.
+
+In a system containing several celestial bodies, each object experiences the combined gravitational influence of all the others.
+
+## 3. The N-Body Problem
+
+The N-body problem concerns predicting the motion of multiple objects that interact through gravity.
+
+For a system containing \(N\) bodies, the acceleration of body \(i\) is given by:
+
+\[
+\vec{a}_i =
+G\sum_{j\ne i}^{N}
+m_j
+\frac{\vec{r}_j-\vec{r}_i}
+{|\vec{r}_j-\vec{r}_i|^3}
+\]
+
+Where:
+
+- \(\vec{a}_i\) is the acceleration of body \(i\).
+- \(m_j\) is the mass of another body.
+- \(\vec{r}_i\) and \(\vec{r}_j\) are their position vectors.
+- \(G\) is the gravitational constant.
+
+The acceleration of each body depends on the positions and masses of all the other bodies.
+
+Unlike the ideal two-body problem, which has an analytical solution under Newtonian gravity, general N-body systems do not have a simple closed-form solution. Their evolution is therefore commonly studied using numerical methods.
+
+## 4. Orbital Mechanics
+
+A planet's orbit is determined by its position, velocity, and the gravitational influence of other bodies.
+
+In the ideal two-body approximation, planetary orbits are elliptical, with the central body located at one focus.
+
+The vis-viva equation relates orbital speed to orbital position:
+
+\[
+v^2 = \mu\left(\frac{2}{r}-\frac{1}{a}\right)
+\]
+
+Where:
+
+- \(v\) is orbital speed.
+- \(\mu = G(M+m)\) is the standard gravitational parameter.
+- \(M\) and \(m\) are the two masses.
+- \(r\) is the distance between their centers.
+- \(a\) is the semi-major axis of the orbit.
+
+For a planet whose mass is much smaller than the Sun's mass, the gravitational parameter can be approximated using the Sun's mass alone.
+
+HELIOS uses orbital parameters to construct idealized initial positions and velocities for the simulated bodies.
+
+## 5. Numerical Integration: Velocity-Verlet
+
+The equations of motion describe continuous changes in position and velocity. A computer simulation, however, must calculate these changes at discrete time intervals.
+
+HELIOS uses the velocity-Verlet integration method.
+
+For a timestep \(\Delta t\), the position is updated using:
+
+\[
+\vec{r}_{n+1} =
+\vec{r}_n+\vec{v}_n\Delta t+
+\frac{1}{2}\vec{a}_n(\Delta t)^2
+\]
+
+The velocity is then updated using:
+
+\[
+\vec{v}_{n+1} =
+\vec{v}_n+
+\frac{1}{2}(\vec{a}_n+\vec{a}_{n+1})\Delta t
+\]
+
+The method uses acceleration at both the beginning and the end of each timestep.
+
+Velocity-Verlet is widely used in physical simulations because it is time-reversible under suitable conditions and has good long-term energy behavior for many conservative systems.
+
+However, numerical errors still occur. Their magnitude depends partly on the timestep and the properties of the simulated system.
+
+## 6. Units and Numerical Representation
+
+HELIOS uses astronomical units chosen to simplify calculations:
+
+- Distance: astronomical units (AU).
+- Time: days.
+- Mass: solar masses.
+
+In this unit system, the gravitational constant must be expressed consistently with the selected units.
+
+Using astronomical units and solar masses makes planetary distances and masses easier to represent numerically than using meters and kilograms.
+
+## 7. Conservation Laws
+
+In an isolated Newtonian gravitational system, total mechanical energy and total angular momentum are conserved.
+
+### Conservation of Energy
+
+Total mechanical energy is the sum of kinetic and gravitational potential energy:
+
+\[
+E =
+\sum_i \frac{1}{2}m_i|\vec{v}_i|^2
+-
+\sum_{i<j}\frac{Gm_im_j}{r_{ij}}
+\]
+
+A change in total energy during a numerical simulation can indicate numerical integration error.
+
+### Conservation of Angular Momentum
+
+Total angular momentum is:
+
+\[
+\vec{L} =
+\sum_i m_i(\vec{r}_i\times\vec{v}_i)
+\]
+
+For an isolated system with only internal gravitational forces, total angular momentum should remain constant.
+
+HELIOS includes calculations of these quantities to help evaluate the numerical behavior of the simulation.
+
+## 8. Scientific Assumptions and Limitations
+
+The current version of HELIOS makes several simplifying assumptions:
+
+- Gravity is described using Newtonian mechanics.
+- Celestial bodies are treated as point masses.
+- Planetary orbits initially share a common plane.
+- Initial orbital positions are idealized rather than taken from a real-time astronomical ephemeris.
+- Initial velocities are constructed using a simplified two-body approximation.
+- Relativistic effects are not included.
+- Moons, asteroids, and most smaller Solar System objects are excluded.
+
+These assumptions make the simulation manageable and useful for learning, but they limit its ability to reproduce the exact present-day Solar System.
+
+## 9. Scientific Objective
+
+The scientific objective of HELIOS is to investigate the numerical simulation of gravitational systems and evaluate how accurately a simplified Newtonian model reproduces selected orbital properties.
+
+Future experiments will examine:
+
+- The relationship between timestep size and numerical accuracy.
+- The stability of orbital trajectories over time.
+- The conservation of total energy and angular momentum.
+- Differences between simulated orbital periods and reference astronomical values.
+
+The project aims to develop from an educational simulation into a structured computational investigation supported by documented experiments and quantitative results.
+
+## References
+
+1. Newton, I. (1687). *Philosophiæ Naturalis Principia Mathematica*.
+2. Goldstein, H., Poole, C., & Safko, J. *Classical Mechanics*. 3rd edition.
+3. NASA/JPL Solar System Dynamics — Horizons System: https://ssd.jpl.nasa.gov/horizons/
+4. Hairer, E., Lubich, C., & Wanner, G. *Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations*.
+
+---
+
+*This document describes the theoretical foundations and assumptions of the current HELIOS model. It will be revised as the simulation develops.*
